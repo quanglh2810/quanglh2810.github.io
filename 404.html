@@ -3,16 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LuvPDF</title>
-<script>
-// Mọi cách viết hoa/thường của /luvpdf đều chuyển về /luvPDF/
-var p = location.pathname;
-if (/^\/luvpdf(\/|$)/i.test(p) && p.indexOf('/luvPDF/') !== 0) {
-  location.replace('/luvPDF/' + location.search + location.hash);
-}
-</script>
+<title>Đang tìm trang…</title>
 </head>
 <body>
-<p>Không tìm thấy trang. <a href="/luvPDF/">Mở LuvPDF</a></p>
+<p id="msg">Đang tìm trang…</p>
+<script>
+// Sửa chữ hoa/thường ở tên repository cho mọi trang của tài khoản
+(async () => {
+  const user = location.hostname.split('.')[0];
+  const parts = location.pathname.split('/');
+  const typed = parts[1].toLowerCase();
+  try {
+    const res = await fetch('https://api.github.com/users/' + user + '/repos?per_page=100');
+    const repo = (await res.json()).find(r => r.has_pages && r.name.toLowerCase() === typed);
+    if (repo && repo.name !== parts[1]) {
+      parts[1] = repo.name;
+      if (parts.length === 2) parts.push('');
+      location.replace(parts.join('/') + location.search + location.hash);
+      return;
+    }
+  } catch (e) {}
+  document.title = 'Không tìm thấy trang';
+  document.getElementById('msg').textContent = 'Không tìm thấy trang. Hãy kiểm tra lại địa chỉ.';
+})();
+</script>
 </body>
 </html>
