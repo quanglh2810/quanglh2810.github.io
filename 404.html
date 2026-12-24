@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LuvPDF</title>
+<script>
+// Mọi cách viết hoa/thường của /luvpdf đều chuyển về /luvPDF/
+var p = location.pathname;
+if (/^\/luvpdf(\/|$)/i.test(p) && p.indexOf('/luvPDF/') !== 0) {
+  location.replace('/luvPDF/' + location.search + location.hash);
+}
+</script>
+</head>
+<body>
+<p>Không tìm thấy trang. <a href="/luvPDF/">Mở LuvPDF</a></p>
+</body>
+</html>
